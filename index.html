@@ -72,6 +72,8 @@
         html {
             scroll-behavior: smooth;
             font-size: 16px;
+            overflow-x: hidden;
+            width: 100%;
         }
         body {
             background: var(--bg);
@@ -80,6 +82,8 @@
             overflow-x: hidden;
             transition: background .5s var(--transition), color .5s var(--transition);
             min-height: 100vh;
+            width: 100%;
+            position: relative;
         }
         body:not(.cursor-disabled) {
             cursor: none;
@@ -143,7 +147,7 @@
         }
 
         /* ============================================================
-           CUSTOM CURSOR
+           CUSTOM CURSOR — FIXED
         ============================================================ */
         .cursor-dot {
             position: fixed;
@@ -286,6 +290,8 @@
             height: 18px;
             stroke: var(--ink);
         }
+
+        /* Desktop CTA */
         .cta-btn {
             padding: 10px 22px;
             border-radius: 99px;
@@ -297,6 +303,9 @@
             position: relative;
             overflow: hidden;
             cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
         }
         .cta-btn::after {
             content: '';
@@ -314,7 +323,7 @@
             transform: scale(1.03);
         }
 
-        /* Hamburger Button */
+        /* Hamburger Button — hidden on desktop */
         .hamburger {
             display: none;
             flex-direction: column;
@@ -328,6 +337,7 @@
             height: 28px;
             justify-content: center;
             align-items: center;
+            flex-shrink: 0;
         }
         .hamburger span {
             display: block;
@@ -430,7 +440,7 @@
             transform: translateX(4px);
         }
 
-        /* Mobile menu overlay background */
+        /* Mobile overlay */
         .mobile-overlay {
             position: fixed;
             inset: 0;
@@ -447,8 +457,14 @@
             pointer-events: all;
         }
 
+        /* ============================================================
+           RESPONSIVE NAV
+        ============================================================ */
         @media (max-width: 768px) {
             .nav-links {
+                display: none;
+            }
+            .cta-btn {
                 display: none;
             }
             .hamburger {
@@ -460,8 +476,16 @@
             nav.scrolled {
                 padding: 12px 24px;
             }
-            .cta-btn {
-                display: none;
+        }
+        @media (min-width: 769px) {
+            .hamburger {
+                display: none !important;
+            }
+            .mobile-menu {
+                display: none !important;
+            }
+            .mobile-overlay {
+                display: none !important;
             }
         }
         @media (max-width: 480px) {
@@ -486,7 +510,7 @@
         }
 
         /* ============================================================
-           HERO — PROFESSIONAL TYPOGRAPHY
+           HERO
         ============================================================ */
         .hero {
             min-height: 100vh;
@@ -496,6 +520,7 @@
             position: relative;
             z-index: 2;
             overflow: hidden;
+            width: 100%;
         }
         .hero-container {
             max-width: 1200px;
@@ -529,6 +554,7 @@
         .hero-stats-badge {
             display: flex;
             gap: 24px;
+            flex-wrap: wrap;
         }
         .hero-stat-item .num {
             font-family: 'Syne', sans-serif;
@@ -687,7 +713,7 @@
             }
         }
 
-        /* Hero Image / Avatar — NO BACKGROUND */
+        /* Hero Avatar — IMAGE BASED */
         .hero-avatar {
             position: relative;
             width: 100%;
@@ -703,9 +729,10 @@
             transform: scale(1.02) rotate(-2deg);
             box-shadow: 0 40px 100px rgba(176, 125, 58, 0.15), 0 0 0 2px var(--accent2);
         }
-        .hero-avatar svg {
+        .hero-avatar img {
             width: 100%;
             height: 100%;
+            object-fit: cover;
             display: block;
         }
         .hero-avatar-ring {
@@ -771,7 +798,7 @@
         }
 
         /* ============================================================
-           RESPONSIVE
+           RESPONSIVE HERO
         ============================================================ */
         @media (max-width: 1024px) {
             .hero-container {
@@ -898,10 +925,13 @@
             padding: 100px 48px;
             position: relative;
             z-index: 2;
+            width: 100%;
+            overflow: hidden;
         }
         .section-inner {
             max-width: 1200px;
             margin: 0 auto;
+            width: 100%;
         }
         .eyebrow {
             display: inline-flex;
@@ -1576,6 +1606,8 @@
             padding: 80px 48px 0;
             position: relative;
             z-index: 2;
+            width: 100%;
+            overflow: hidden;
         }
         @media (max-width: 768px) {
             .contact-section {
@@ -1887,54 +1919,13 @@
                 </div>
             </div>
 
-            <!-- Right: Avatar -->
+            <!-- Right: Avatar with Image -->
             <div class="hero-right">
                 <div class="hero-float-1"></div>
                 <div class="hero-float-2"></div>
                 <div class="hero-avatar">
                     <div class="hero-avatar-ring"></div>
-                    <img src="imgs/img1.png" alt="Hassan" class="hero-avatar-img" />
-                        <defs>
-                            <clipPath id="avatarClip">
-                                <circle cx="200" cy="200" r="180" />
-                            </clipPath>
-                        </defs>
-                        <g clip-path="url(#avatarClip)">
-                            <ellipse cx="200" cy="180" rx="95" ry="110" fill="#2d1f0e" />
-                            <ellipse cx="200" cy="130" rx="105" ry="70" fill="#1a1008" />
-                            <ellipse cx="160" cy="120" rx="40" ry="50" fill="#1a1008" />
-                            <ellipse cx="240" cy="120" rx="40" ry="50" fill="#1a1008" />
-                            <ellipse cx="200" cy="100" rx="80" ry="35" fill="#1a1008" />
-                            <ellipse cx="200" cy="195" rx="70" ry="75" fill="#e8d5b8" />
-                            <ellipse cx="200" cy="200" rx="65" ry="70" fill="#f0e0c8" />
-                            <ellipse cx="175" cy="190" rx="16" ry="14" fill="#f5f0ea" />
-                            <ellipse cx="225" cy="190" rx="16" ry="14" fill="#f5f0ea" />
-                            <circle cx="175" cy="190" r="9" fill="#3d2a1a" />
-                            <circle cx="225" cy="190" r="9" fill="#3d2a1a" />
-                            <circle cx="172" cy="187" r="3.5" fill="#f5f0ea" />
-                            <circle cx="222" cy="187" r="3.5" fill="#f5f0ea" />
-                            <path d="M158 178 Q175 168 192 176" stroke="#2d1f0e" stroke-width="4" fill="none" stroke-linecap="round" />
-                            <path d="M208 176 Q225 168 242 178" stroke="#2d1f0e" stroke-width="4" fill="none" stroke-linecap="round" />
-                            <path d="M200 198 L196 215 Q200 220 204 215 L200 198" fill="#d4b898" />
-                            <ellipse cx="200" cy="218" rx="6" ry="4" fill="#c8a888" />
-                            <path d="M185 228 Q200 240 215 228" stroke="#b08868" stroke-width="3.5" fill="none" stroke-linecap="round" />
-                            <circle cx="175" cy="190" r="22" stroke="#d4a055" stroke-width="2.5" fill="none" />
-                            <circle cx="225" cy="190" r="22" stroke="#d4a055" stroke-width="2.5" fill="none" />
-                            <line x1="197" y1="190" x2="203" y2="190" stroke="#d4a055" stroke-width="2.5" />
-                            <line x1="153" y1="190" x2="140" y2="185" stroke="#d4a055" stroke-width="2" />
-                            <line x1="247" y1="190" x2="260" y2="185" stroke="#d4a055" stroke-width="2" />
-                            <circle cx="140" cy="183" r="3" fill="#d4a055" opacity="0.6" />
-                            <circle cx="260" cy="183" r="3" fill="#d4a055" opacity="0.6" />
-                            <path d="M130 140 L120 160 L130 180" stroke="#d4a055" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" />
-                            <path d="M270 140 L280 160 L270 180" stroke="#d4a055" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" />
-                            <circle cx="130" cy="130" r="4" fill="#d4a055" opacity="0.3" />
-                            <circle cx="270" cy="130" r="4" fill="#d4a055" opacity="0.3" />
-                            <circle cx="120" cy="220" r="3" fill="#d4a055" opacity="0.25" />
-                            <circle cx="280" cy="220" r="3" fill="#d4a055" opacity="0.25" />
-                            <circle cx="200" cy="200" r="175" stroke="rgba(212,160,85,0.15)" stroke-width="2" fill="none" stroke-dasharray="8 12" />
-                            <circle cx="200" cy="200" r="185" stroke="rgba(212,160,85,0.08)" stroke-width="1.5" fill="none" stroke-dasharray="4 16" />
-                        </g>
-                    </svg>
+                    <img src="imgs/img1.png" alt="Hassan" />
                 </div>
             </div>
         </div>
@@ -2321,7 +2312,7 @@
                         <a href="#journey">Journey</a>
                         <a href="#skills">Skills</a>
                     </div>
-                    <span>© <span id="yr"></span> Hassan. Built with love</span>
+                    <span>© <span id="yr"></span> Hassan. Built with love &amp; vanilla HTML.</span>
                 </div>
             </div>
         </div>
@@ -2441,14 +2432,12 @@
             });
         });
 
-        // Close menu on escape key
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
                 closeMenu();
             }
         });
 
-        // Close menu on window resize (if going from mobile to desktop)
         window.addEventListener('resize', () => {
             if (window.innerWidth > 768 && mobileMenu.classList.contains('open')) {
                 closeMenu();
@@ -2495,7 +2484,7 @@
         });
 
         /* ============================================================
-           BLOB BACKGROUND — Animated blurry plubby shapes
+           BLOB BACKGROUND
         ============================================================ */
         const canvas = document.getElementById('blobCanvas');
         const ctx = canvas.getContext('2d');
@@ -2645,7 +2634,7 @@
         });
 
         /* ============================================================
-           INTERSECTION OBSERVER — REVEALS
+           INTERSECTION OBSERVER
         ============================================================ */
         const io = new IntersectionObserver((entries) => {
             entries.forEach(e => {
